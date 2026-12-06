@@ -1,0 +1,25 @@
+{
+  "name": "paradise-nursery",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "homepage": "https://rhat-ullah.github.io/paradise-nursery",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "gh-pages": "^6.3.0",
+    "oxlint": "^1.27.0",
+    "vite": "^7.2.4"
+  }
+}
