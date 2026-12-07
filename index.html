@@ -1,102 +1,12 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paradise Nursery - Peshawar, Pakistan</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>.modal{display:none}.modal.open{display:flex}.float-btn{position:fixed;bottom:20px;right:20px;z-index:40}</style></head>
-<body class="bg-green-50">
-<header class="bg-green-700 text-white p-4 sticky top-0 z-20">
-<div class="flex justify-between items-center max-w-6xl mx-auto">
-<div><h1 class="text-xl font-bold">🌱 Paradise Nursery</h1><p class="text-xs">Peshawar, KPK, Pakistan | Delivery All Pakistan</p></div>
-<div class="flex gap-2"><button onclick="openAdmin()" class="bg-white text-green-700 px-3 py-1 rounded font-bold text-sm">Admin</button>
-<button onclick="openCart()" class="bg-yellow-400 text-black px-3 py-1 rounded font-bold text-sm">🛒 Cart (<span id="cartCount">0</span>)</button></div>
-</div></header>
-
-<div class="bg-yellow-300 text-center py-2 text-sm font-bold">🚚 Delivery All Over Pakistan | Free Delivery on Orders Above Rs 3000 | Cash on Delivery Available</div>
-
-<div class="p-3 max-w-6xl mx-auto">
-<input id="search" oninput="render()" placeholder="Search plant... Rose, Lemon, Mango..." class="w-full p-3 rounded border mb-3">
-<div class="flex gap-2 overflow-auto mb-4">
-<button onclick="setCat('All')" class="bg-green-700 text-white px-4 py-1 rounded-full text-sm">All</button>
-<button onclick="setCat('Flower')" class="bg-white px-4 py-1 rounded-full text-sm">🌹 Flower</button>
-<button onclick="setCat('Fruit')" class="bg-white px-4 py-1 rounded-full text-sm">🍋 Fruit</button>
-<button onclick="setCat('Indoor')" class="bg-white px-4 py-1 rounded-full text-sm">🏠 Indoor</button>
-<button onclick="setCat('Outdoor')" class="bg-white px-4 py-1 rounded-full text-sm">🌳 Outdoor</button>
-</div>
-<div id="grid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
-
-<!-- DELIVERY & CONTACT INFO -->
-<div class="mt-8 grid md:grid-cols-3 gap-3">
-<div class="bg-white p-4 rounded shadow"><h3 class="font-bold">🚚 Delivery Information</h3><p class="text-sm mt-2">• Delivery All Pakistan<br>• Peshawar: Same Day Delivery<br>• Other Cities: 2-4 Days<br>• Delivery Charges: Rs 300<br>• FREE Delivery Above Rs 3000<br>• Cash on Delivery Available</p></div>
-<div class="bg-white p-4 rounded shadow"><h3 class="font-bold">📞 Contact Us</h3><p class="text-sm mt-2">Paradise Nursery<br>Peshawar, KPK, Pakistan<br>WhatsApp: +923231863690<br>Timing: 9:00 AM - 8:00 PM<br>Open 7 Days</p><a href="tel:+923231863690" class="block bg-blue-600 text-white text-center py-2 rounded mt-2 font-bold">📞 Call Now</a></div>
-<div class="bg-white p-4 rounded shadow"><h3 class="font-bold">📦 Track Your Order</h3><p class="text-sm text-gray-500">Your last orders saved in this phone.</p><div id="myOrders" class="mt-2 text-sm"></div></div>
-</div>
-</div>
-
-<!-- WHATSAPP FLOAT BUTTON -->
-<a href="https://wa.me/923231863690?text=Hello%20Paradise%20Nursery!%20I%20want%20to%20ask%20about%20plants." target="_blank" class="float-btn bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-lg">💬</a>
-
-<!-- DETAIL -->
-<div id="detail" class="modal fixed inset-0 bg-black/60 items-center justify-center z-50 p-4"><div class="bg-white rounded-xl max-w-md w-full p-4"><span onclick="closeModal('detail')" class="float-right cursor-pointer text-2xl">×</span><img id="dImg" class="w-full h-64 object-cover rounded"><h2 id="dName" class="text-xl font-bold mt-2"></h2><p id="dCat" class="text-sm text-green-600"></p><p id="dDesc" class="text-sm my-2"></p><p class="font-bold">Price: Rs <span id="dPrice"></span> | Stock: <span id="dStock"></span></p><p class="text-xs text-gray-500">Delivery: Rs 300 | All Pakistan | Cash on Delivery</p><div class="my-2">⭐ <span id="dRate"></span> (<span id="dRev"></span> reviews) <button onclick="addReview()" class="text-blue-600 underline text-sm ml-2">Add Review</button></div><button id="dAdd" class="w-full bg-green-600 text-white py-2 rounded font-bold">Add to Cart</button></div></div>
-
-<!-- CART -->
-<div id="cartM" class="modal fixed inset-0 bg-black/60 items-center justify-center z-50 p-4"><div class="bg-white rounded-xl max-w-md w-full p-4"><span onclick="closeModal('cartM')" class="float-right cursor-pointer text-2xl">×</span><h2 class="font-bold text-lg">Your Cart</h2><div id="cartItems" class="my-3"></div><p class="text-sm">Delivery Charges: Rs <span id="delCharge">300</span></p><p class="font-bold">Total (with Delivery): Rs <span id="cartTotal">0</span></p><p class="text-xs text-green-600">Free Delivery if Total Above Rs 3000</p><input id="custName" placeholder="Your Full Name" class="w-full border p-2 rounded my-2"><input id="custPhone" placeholder="Your Phone Number" class="w-full border p-2 rounded mb-2"><select id="custCity" class="w-full border p-2 rounded mb-2"><option>Peshawar</option><option>Islamabad</option><option>Lahore</option><option>Karachi</option><option>Rawalpindi</option><option>Quetta</option><option>Hyderabad</option><option>Multan</option><option>Faisalabad</option><option>Other City</option></select><input id="custAddr" placeholder="Your Complete Address" class="w-full border p-2 rounded mb-2"><button onclick="checkout()" class="w-full bg-green-600 text-white py-2 rounded font-bold">Checkout on WhatsApp</button></div></div>
-
-<!-- ADMIN -->
-<div id="adminM" class="modal fixed inset-0 bg-black/60 items-start justify-center z-50 p-4 overflow-auto"><div class="bg-white rounded-xl max-w-2xl w-full p-4 my-4"><span onclick="closeModal('adminM')" class="float-right cursor-pointer text-2xl">×</span><h2 class="font-bold text-xl">Admin Panel</h2>
-<div id="pinBox"><input id="pin" type="password" placeholder="Enter PIN 1234" class="border p-2 rounded w-full my-2"><button onclick="checkPin()" class="bg-green-600 text-white px-4 py-2 rounded">Login</button></div>
-<div id="adminBody" class="hidden">
-<p class="text-sm bg-yellow-100 p-2 rounded">WhatsApp Orders will go to: <b>+923231863690</b> | Total Orders: <b id="totalOrders">0</b></p>
-<h3 class="font-bold mt-4">Add New Plant</h3>
-<input id="pName" placeholder="Plant Name" class="border p-2 rounded w-full my-1"><input id="pPrice" type="number" placeholder="Price" class="border p-2 rounded w-full my-1">
-<select id="pCat" class="border p-2 rounded w-full my-1"><option>Flower</option><option>Fruit</option><option>Indoor</option><option>Outdoor</option></select>
-<input id="pImg" placeholder="Image URL - must end .jpg / .png" class="border p-2 rounded w-full my-1"><input id="pDesc" placeholder="Description in English" class="border p-2 rounded w-full my-1">
-<button onclick="addPlant()" class="w-full bg-green-600 text-white py-2 rounded font-bold">Add Plant</button>
-<h3 class="font-bold mt-5">All Plants - Edit / Delete / Stock</h3><div id="adminList"></div>
-<h3 class="font-bold mt-5">📦 Customer Orders - All Pakistan</h3><div id="ordersList" class="text-sm"></div>
-</div></div></div>
-
-<script>
-let products=JSON.parse(localStorage.getItem('pn_products'))||[
-{id:1,name:"Rose - Red",price:250,cat:"Flower",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500",desc:"Beautiful red rose with fragrance",stock:"In Stock",rate:"4.8",rev:12},
-{id:2,name:"Money Plant",price:300,cat:"Indoor",img:"https://images.unsplash.com/photo-1614594895304-fe7116ac3b58?w=500",desc:"Lucky indoor plant",stock:"In Stock",rate:"4.9",rev:20},
-{id:3,name:"Mango Plant",price:800,cat:"Fruit",img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=500",desc:"Grafted mango, fast fruit",stock:"In Stock",rate:"4.7",rev:8},
-{id:4,name:"Snake Plant",price:350,cat:"Indoor",img:"https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?w=500",desc:"Air purifier, low care",stock:"In Stock",rate:"4.9",rev:15},
-{id:5,name:"Lemon Plant",price:400,cat:"Fruit",img:"https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?w=500",desc:"Best for home, gives lemons all year",stock:"In Stock",rate:"4.6",rev:6},
-{id:6,name:"Jasmine - Motia",price:200,cat:"Flower",img:"https://images.unsplash.com/photo-1592729645009-b96d1e63d14b?w=500",desc:"White fragrant motia",stock:"In Stock",rate:"4.8",rev:9}
-];
-let cart=JSON.parse(localStorage.getItem('pn_cart'))||[];
-let orders=JSON.parse(localStorage.getItem('pn_orders'))||[];
-let curCat='All', curProd=null;
-function save(){localStorage.setItem('pn_products',JSON.stringify(products));localStorage.setItem('pn_cart',JSON.stringify(cart));localStorage.setItem('pn_orders',JSON.stringify(orders));}
-function setCat(c){curCat=c;render();}
-function render(){
-let q=document.getElementById('search').value.toLowerCase();
-let f=products.filter(p=>(curCat=='All'||p.cat==curCat)&&p.name.toLowerCase().includes(q));
-document.getElementById('grid').innerHTML=f.map(p=>`
-<div class="bg-white rounded-xl shadow overflow-hidden">
-<img src="${p.img}" onclick="showDetail(${p.id})" class="w-full h-32 object-cover cursor-pointer" onerror="this.src='https://via.placeholder.com/300?text=Paradise+Nursery'">
-<div class="p-2"><p class="text-xs text-green-600">${p.cat} | ⭐ ${p.rate}</p><h3 class="font-bold text-sm">${p.name}</h3><p class="text-xs text-gray-500">${p.desc}</p>
-<p class="font-bold">Rs ${p.price} <span class="text-xs font-normal ${p.stock=='In Stock'?'text-green-600':'text-red-500'}">${p.stock}</span></p>
-<button onclick="addToCart(${p.id})" ${p.stock!='In Stock'?'disabled':''} class="w-full mt-1 ${p.stock=='In Stock'?'bg-green-600':'bg-gray-400'} text-white py-1 rounded text-sm">Add to Cart</button>
-<button onclick="showDetail(${p.id})" class="w-full mt-1 border py-1 rounded text-sm">View Detail</button></div></div>`).join('')||'<p class="col-span-4 text-center">No plant found</p>';
-document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);
-document.getElementById('myOrders').innerHTML=orders.slice(-3).reverse().map(o=>`<div class="border p-2 rounded my-1">🧾 ${o.items} - Rs ${o.total} | Status: <b>${o.status}</b> | ${o.date}</div>`).join('')||'No order yet';
-}
-function showDetail(id){curProd=products.find(p=>p.id==id);document.getElementById('dImg').src=curProd.img;document.getElementById('dName').innerText=curProd.name;document.getElementById('dCat').innerText=curProd.cat;document.getElementById('dDesc').innerText=curProd.desc;document.getElementById('dPrice').innerText=curProd.price;document.getElementById('dStock').innerText=curProd.stock;document.getElementById('dRate').innerText=curProd.rate;document.getElementById('dRev').innerText=curProd.rev;document.getElementById('detail').classList.add('open');}
-function addReview(){let r=prompt("Give rating 1-5 stars for "+curProd.name);if(r){curProd.rev++;curProd.rate=((parseFloat(curProd.rate)* (curProd.rev-1)+parseFloat(r))/curProd.rev).toFixed(1);save();render();showDetail(curProd.id);alert("Thanks for your review!");}}
-function addToCart(id){let it=cart.find(c=>c.id==id);if(it)it.qty++;else{let p=products.find(p=>p.id==id);cart.push({id:p.id,name:p.name,price:p.price,qty:1});}save();render();alert("Added to cart!");}
-function openCart(){let h=cart.map((c,i)=>`<div class="flex justify-between border-b py-1"><span>${c.name} x ${c.qty}</span><span>Rs ${c.price*c.qty} <button onclick="removeCart(${i})" class="text-red-500">×</button></span></div>`).join('')||'Cart is empty';document.getElementById('cartItems').innerHTML=h;let sub=cart.reduce((a,b)=>a+b.price*b.qty,0);let del=sub>=3000||sub==0?0:300;document.getElementById('delCharge').innerText=del;document.getElementById('cartTotal').innerText=sub+del;document.getElementById('cartM').classList.add('open');}
-function removeCart(i){cart.splice(i,1);save();render();openCart();}
-function checkout(){if(!cart.length)return alert("Cart is empty");let name=document.getElementById('custName').value||"Customer";let phone=document.getElementById('custPhone').value||"Not Given";let city=document.getElementById('custCity').value;let addr=document.getElementById('custAddr').value||"Not Given";let sub=cart.reduce((a,b)=>a+b.price*b.qty,0);let del=sub>=3000?0:300;let total=sub+del;let msg=`Hello Paradise Nursery! New Order from All Pakistan:%0AName: ${name}%0APhone: ${phone}%0ACity: ${city}%0AAddress: ${addr}%0A%0A`+cart.map(c=>`${c.name} x ${c.qty} = Rs ${c.price*c.qty}`).join('%0A')+`%0A%0ASubtotal: Rs ${sub}%0ADelivery: Rs ${del}%0ATotal: Rs ${total}%0APayment: Cash on Delivery`;orders.push({items:cart.map(c=>c.name+" x"+c.qty).join(", "),total:total,status:"Pending - Shop will call you",date:new Date().toLocaleString()});cart=[];save();render();window.open(`https://wa.me/923231863690?text=${msg}`,'_blank');closeModal('cartM');alert("Order sent to WhatsApp!"); }
-function openAdmin(){document.getElementById('adminM').classList.add('open');}
-function closeModal(id){document.getElementById(id).classList.remove('open');}
-function checkPin(){if(document.getElementById('pin').value=='1234'){document.getElementById('pinBox').style.display='none';document.getElementById('adminBody').classList.remove('hidden');renderAdmin();}else alert("Wrong PIN");}
-function addPlant(){let n=document.getElementById('pName').value;let pr=document.getElementById('pPrice').value;let im=document.getElementById('pImg').value;if(!n||!pr)return alert("Name and Price required");if(im.includes('share.google'))return alert("Wrong Image Link! Use direct .jpg link, not share.google link");products.push({id:Date.now(),name:n,price:parseInt(pr),cat:document.getElementById('pCat').value,img:im||'https://via.placeholder.com/300',desc:document.getElementById('pDesc').value||'',stock:"In Stock",rate:"5.0",rev:0});save();render();renderAdmin();alert("Plant Added!");}
-function renderAdmin(){document.getElementById('totalOrders').innerText=orders.length;document.getElementById('adminList').innerHTML=products.map(p=>`<div class="border p-2 rounded my-1 flex justify-between"><div><b>${p.name}</b> - Rs ${p.price} - ${p.cat} - ${p.stock}</div><div class="flex gap-1"><button onclick="editPlant(${p.id})" class="bg-blue-500 text-white px-2 rounded text-xs">Edit</button><button onclick="toggleStock(${p.id})" class="bg-yellow-500 px-2 rounded text-xs">Stock</button><button onclick="delPlant(${p.id})" class="bg-red-500 text-white px-2 rounded text-xs">Delete</button></div></div>`).join('');document.getElementById('ordersList').innerHTML=orders.map((o,i)=>`<div class="border p-2 rounded my-1">${o.items} - Rs ${o.total} - ${o.status} <button onclick="markDone(${i})" class="bg-green-500 text-white px-2 rounded text-xs ml-2">Mark Delivered</button></div>`).join('')||'No orders yet';}
-function delPlant(id){if(confirm("Delete this plant?")){products=products.filter(p=>p.id!=id);save();render();renderAdmin();}}
-function editPlant(id){let p=products.find(x=>x.id==id);let np=prompt("New Price for "+p.name, p.price);if(np){p.price=parseInt(np);save();render();renderAdmin();}}
-function toggleStock(id){let p=products.find(x=>x.id==id);p.stock=p.stock=='In Stock'?'Out of Stock':'In Stock';save();render();renderAdmin();}
-function markDone(i){orders[i].status="Delivered ✅";save();render();renderAdmin();}
-document.getElementById('dAdd').onclick=()=>{addToCart(curProd.id);closeModal('detail');}
-render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paradise Nursery - Peshawar, KPK Pakistan</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
